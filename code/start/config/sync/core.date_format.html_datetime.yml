@@ -1,0 +1,10 @@
+uuid: 85c227e3-e63c-48d3-aeae-7757a11f9177
+langcode: en
+status: true
+dependencies: {}
+_core:
+  default_config_hash: jxfClwZIRXIdcvMrE--WkcZxDGUVoOIE3Sm2NRZlFuE
+id: html_datetime
+label: 'HTML Datetime'
+locked: true
+pattern: 'Y-m-d\TH:i:sO'

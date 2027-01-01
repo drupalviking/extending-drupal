@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Screenshot pages of the test site for a chapter.
+
+    tools/screenshots.py 03              # every shot of chapter 03
+    tools/screenshots.py 03 page         # the shots tagged "page"
+
+Two kinds of shots:
+
+- SHOTS: single pages, (tag, file name, path, width, height, logged in[,
+  a CSS selector to scroll to (or None)[, clicks]]). Put the right step on the
+  site first (tools/use-step.sh), then run the tag. Heights are the part of the
+  page we keep, so the figures stay readable in print.
+
+- WALKS: a function that goes through the reader's clicks in one browser
+  session, taking shots on the way (a form in several steps, for example). A walk
+  says what it needs from the site in its docstring.
+
+Clicks can fill in a form: "#edit-name=Tripod" fills the field (or picks the
+option in a list), "check:#edit-x" ticks a box, and a click on a submit button
+waits for the next page.
+
+Logged-in shots log in through the login form as admin / 12345 (Drush 15 has
+no user:login).
+
+Needs Python Playwright: python3 -m pip install -r requirements.txt && python3 -m playwright install chromium
+(the author uses Book 1's .venv: ../developing-open-sourced-web-software-with-drupal/.venv/bin/python).
+"""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = Path(os.environ.get("BASE", ROOT.parent))
+SITE_DIR = Path(os.environ.get("SITE_DIR", BASE / "gear-library"))
+OUT = ROOT / "manuscript" / "images"
+
+
+def site_url():
+    out = subprocess.run(["ddev", "describe", "-j"], cwd=SITE_DIR,
+                         capture_output=True, text=True, check=True).stdout
+    return json.loads(out)["raw"]["primary_url"]
+
+
+def ddev(*args):
+    subprocess.run(["ddev", *args], cwd=SITE_DIR, check=True)
+
+
+# One entry for each chapter, such as "03": [("page", "03-return-date", "/borrow-today", 1280, 700, False)].
+SHOTS = {}
+
+
+def shot(page, name, height=None):
+    """A screenshot of the window; height makes the window taller first.
+
+    Not full_page: Drupal's admin sidebar and sticky header are drawn for the
+    window, and a full-page screenshot cuts them up.
+    """
+    if height:
+        page.set_viewport_size({"width": page.viewport_size["width"], "height": height})
+        page.wait_for_timeout(400)
+    # Park the mouse in an empty corner: left over a menu, it opens a flyout
+    # (the admin sidebar's Configuration menu covered two of Chapter 3's shots).
+    size = page.viewport_size
+    page.mouse.move(size["width"] - 2, size["height"] - 2)
+    page.wait_for_timeout(300)
+    page.wait_for_load_state("networkidle")
+    page.evaluate("document.fonts.ready")
+    page.screenshot(path=str(OUT / f"{name}.png"))
+    print(f"manuscript/images/{name}.png")
+
+
+def submit(page, selector):
+    with page.expect_navigation(wait_until="networkidle", timeout=600_000):
+        page.locator(selector).first.click()
+
+
+def log_in(page, url):
+    page.goto(url + "/user/login")
+    page.fill("#edit-name", "admin")
+    page.fill("#edit-pass", "12345")
+    submit(page, "#edit-submit")
+
+
+def use_step(chapter, step):
+    subprocess.run([str(ROOT / "tools" / "use-step.sh"), chapter, step], check=True)
+
+
+# Chapters whose shots need clicks in one session: "04": walk_04.
+WALKS = {}
+
+
+def main(chapter, tag=None):
+    url = site_url()
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        if chapter in WALKS and tag in (None, "walk"):
+            WALKS[chapter](browser, url, tag)
+        shots = [s for s in SHOTS.get(chapter, []) if tag is None or s[0] == tag]
+        for t, name, path, width, height, logged_in, *extra in shots:
+            scroll = extra[0] if extra else None
+            clicks = extra[1] if len(extra) > 1 else []
+            if isinstance(clicks, str):
+                clicks = [clicks]
+            context = browser.new_context(ignore_https_errors=True, device_scale_factor=2,
+                                          viewport={"width": width, "height": height})
+            page = context.new_page()
+            if logged_in:
+                log_in(page, url)
+            page.goto(url + path)
+            page.wait_for_load_state("networkidle")
+            if scroll:
+                page.locator(scroll).first.evaluate("el => el.scrollIntoView()")
+                page.wait_for_timeout(600)
+            for selector in clicks:
+                if selector.startswith("check:"):
+                    page.check(selector[6:])
+                    continue
+                if "=" in selector and not selector.startswith("["):
+                    field, value = selector.split("=", 1)
+                    target = page.locator(field).first
+                    if target.evaluate("el => el.tagName") == "SELECT":
+                        target.select_option(value)
+                    else:
+                        target.fill(value)
+                    continue
+                page.locator(selector).first.click()
+                page.wait_for_load_state("networkidle")
+                page.wait_for_timeout(600)
+            shot(page, name)
+            context.close()
+        browser.close()
+
+
+if __name__ == "__main__":
+    if len(sys.argv) not in (2, 3):
+        sys.exit(__doc__)
+    main(*sys.argv[1:])

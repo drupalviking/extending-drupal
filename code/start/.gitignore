@@ -1,0 +1,50 @@
+# The gear library: what stays out of git.
+
+# Code that Composer installs (composer install brings it back).
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+/recipes/
+
+# Files that Drupal's Composer scaffold writes.
+/web/*.php
+/web/*.txt
+/web/.htaccess
+/web/.ht.router.php
+/web/example.gitignore
+/web/web.config
+/web/README.md
+/web/.eslintrc.json
+/web/.eslintignore
+/web/.csslintrc
+/web/modules/README.txt
+/web/profiles/README.txt
+/web/themes/README.txt
+/web/sites/README.txt
+/web/sites/*.php
+/web/sites/*.yml
+/web/sites/default/default.*
+
+# Uploaded files, private files, and the settings that hold secrets.
+# settings.php and settings.local.php are in git: they never hold a secret.
+/web/sites/*/files/
+/web/sites/*/settings.production.php
+/web/sites/*/settings.staging.php
+/web/sites/*/settings.ddev.php
+/web/sites/simpletest/
+/private/
+
+# DDEV's local files, and database dumps.
+.ddev/.global_commands/
+.ddev/db_snapshots/
+*.sql
+*.sql.gz
+
+# Editors and operating systems.
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

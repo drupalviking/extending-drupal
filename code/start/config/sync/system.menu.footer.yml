@@ -1,0 +1,10 @@
+uuid: a7ca89b1-7c45-42e6-b3fb-1c1b6d6f2b26
+langcode: en
+status: true
+dependencies: {}
+_core:
+  default_config_hash: 7yrlW5z9zdg2eBucB2GPqXKSMQfH9lSRSO4DbWF7AFc
+id: footer
+label: Footer
+description: 'Site information links'
+locked: true
