@@ -1,0 +1,61 @@
+# Numbers in the book that go out of date: versions, and support dates.
+#
+# The manuscript doesn't contain these numbers directly. It contains a
+# placeholder, {{ number:drupal_version }}, and tools/build.py fills it in
+# from this file. (The "number:" part keeps the placeholders apart from Twig,
+# which uses {{ }} too.) {{ number:checked }} is the date the numbers were
+# last fetched, as "1 January 2027".
+#
+# To update: python3 tools/update_numbers.py, then python3 tools/build.py.
+#
+# Each entry has:
+#   value:  what goes into the book. Always quoted, so YAML doesn't turn 11.10
+#           into the number 11.1.
+#   label:  what the number is, and where the book uses it.
+#   source: where a person can check it in a browser.
+#   fetch:  how tools/update_numbers.py finds the current value. Entries
+#           without it need a person: the script lists them to check by hand.
+#
+# Fetch methods (the details are in tools/update_numbers.py, copied from
+# Theming Drupal):
+#   json:   a URL returning JSON, and path: to the value. A path is keys and list
+#           indexes separated by dots; * takes every item of a list, and
+#           [key=value] picks the first item where key has that value.
+#   text:   a URL returning HTML or text, and regex: with one group.
+#   npm, pypi, github_release, github_tags, nuget: a package or repository name.
+# Options: pick: first|max, stable: true (skip beta, rc...), add: N,
+# format: thousands.
+
+checked: '2027-01-01'
+
+numbers:
+
+  drupal_version:
+    value: '12.0.1'
+    label: Drupal core 12, newest release (the book is on Drupal 12)
+    source: https://www.drupal.org/project/drupal
+    fetch:
+      json: https://endoflife.date/api/drupal.json
+      path: 0.latest
+
+  drupal11_version:
+    value: '11.5.1'
+    label: Drupal core 11, newest release (for the notes on Drupal 11)
+    source: https://www.drupal.org/project/drupal
+    fetch:
+      text: https://endoflife.date/api/drupal.json
+      regex: '"latest":\s*"(11\.[0-9.]+)"'
+
+  drush_version:
+    value: '15.0.1'
+    label: 'Drush, newest release (adds its commands to Drupal''s dr)'
+    source: https://packagist.org/packages/drush/drush
+    fetch:
+      json: https://repo.packagist.org/p2/drush/drush.json
+      path: packages.drush/drush.*.version
+      stable: true
+
+  php_version:
+    value: '8.5'
+    label: 'The PHP version of the test site (DDEV), and the lowest that Drupal 12 accepts. No fetch: change it when the book moves'
+    source: https://www.drupal.org/docs/getting-started/system-requirements/php-requirements

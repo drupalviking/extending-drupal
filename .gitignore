@@ -1,3 +1,17 @@
+# macOS
 .DS_Store
-build/
+
+# Obsidian's PDF exports
+PDF Exports
+
+# Obsidian: which notes are open, per person. Changes every time the vault is opened.
+.obsidian/workspace.json
+
+# Obsidian: each person's own look (theme, ribbon).
+.obsidian/appearance.json
+
+# Python venv for tools/
 .venv/
+
+# The built PDF
+build/
