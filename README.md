@@ -70,7 +70,7 @@ tools/screenshots.py 03              # Chapter 3's screenshots (needs Playwright
 | **Part 1: The course** |  |
 | Preface | Proposed. |
 | 1. Developing for Drupal | Draft. The author reviews the whole book when it's written. |
-| 2. PHP for Programmers from C#, Java and Python | Proposed. |
+| 2. PHP for Programmers from C#, Java and Python | Draft. |
 | 3. Your First Module | Proposed. |
 | 4. Forms | Proposed. |
 | 5. Blocks and Theming | Proposed. |
@@ -106,7 +106,7 @@ tools/screenshots.py 03              # Chapter 3's screenshots (needs Playwright
 | 29. The Gear Library at Lens & Trail | Proposed. |
 | **Appendices** |  |
 | A. Build Your Own Project | Proposed. |
-| B. Answers to the Exercises | Chapter 1's answers written. |
+| B. Answers to the Exercises | The answers for Chapters 1 and 2 are written. |
 | C. Where Drupal 11 Differs | Proposed. |
 
 ## Check before publication

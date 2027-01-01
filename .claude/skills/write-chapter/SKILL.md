@@ -45,6 +45,7 @@ The series' voice:
 
 ### These readers
 
+- They've mostly built things from the ground up, and have little practice in reading code that somebody else wrote. When a chapter uses a part of Drupal, show where it is and how to find it, not only what to type.
 - They know classes, interfaces and types, from C#, Java or Python. Don't explain what a class is; do explain what PHP and Drupal do differently, in a `> **Coming from C#, Java or Python?**` box where it would mislead or help. A comparison, never a contest. Check claims against those languages' documentation.
 - Explain a PHP feature where the code first uses it, with the version that brought it.
 - Instructions for an editor are for both PhpStorm and VS Code.
