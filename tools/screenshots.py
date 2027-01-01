@@ -89,8 +89,49 @@ def use_step(chapter, step):
     subprocess.run([str(ROOT / "tools" / "use-step.sh"), chapter, step], check=True)
 
 
-# Chapters whose shots need clicks in one session: "04": walk_04.
-WALKS = {}
+def walk_01(browser, url, tag):
+    """Chapter 1 as the reader does it: the installer, then phpMyAdmin.
+
+    Needs a site that isn't installed yet, with an empty config/sync: run it
+    on a throwaway project made with the chapter's own commands, with SITE_DIR
+    set to its folder. It never empties a database.
+    """
+    context = browser.new_context(ignore_https_errors=True, device_scale_factor=2,
+                                  viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    page.goto(url + "/core/install.php")
+    if not page.locator("#edit-langcode").count():
+        sys.exit("This site is installed already: see walk_01's docstring.")
+    shot(page, "01-install-language")
+    submit(page, "#edit-submit")
+    # Drupal 12's installer doesn't ask for a profile: it installs Standard.
+    page.wait_for_selector("#edit-site-name", timeout=600_000)
+    page.fill("#edit-site-name", "The Gear Library")
+    page.fill("#edit-site-mail", "desk@gear-library.example")
+    page.fill("#edit-account-name", "admin")
+    page.fill("#edit-account-pass-pass1", "12345")
+    page.fill("#edit-account-pass-pass2", "12345")
+    page.fill("#edit-account-mail", "admin@gear-library.example")
+    page.select_option("#edit-date-default-timezone", "Atlantic/Reykjavik")
+    page.evaluate("document.activeElement.blur(); window.scrollTo(0, 0)")
+    shot(page, "01-install-configure", height=2300)
+    page.set_viewport_size({"width": 1280, "height": 900})
+    submit(page, "#edit-submit")
+    shot(page, "01-welcome")
+    page.goto(url + "/does-not-exist")
+    shot(page, "01-page-not-found", height=600)
+    # phpMyAdmin, from DDEV's add-on, on a port of its own.
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(url.rsplit(":", 1)[0] + ":8037/index.php?route=/database/structure&db=db")
+    page.wait_for_load_state("networkidle")
+    shot(page, "01-phpmyadmin")
+    context.close()
+
+
+# Chapters whose shots need clicks in one session.
+WALKS = {
+    "01": walk_01,
+}
 
 
 def main(chapter, tag=None):

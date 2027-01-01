@@ -29,6 +29,10 @@ $settings['container_yamls'][] = $app_root . '/sites/development.services.yml';
 // $settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
 // $settings['cache']['bins']['page'] = 'cache.backend.null';
 
+// Modules we only use while developing. They stay out of the exported
+// configuration, so an import never installs them on another copy of the site.
+$settings['config_exclude_modules'] = ['devel'];
+
 // The addresses this site answers to: DDEV's.
 $settings['trusted_host_patterns'] = [
   '^.+\.ddev\.site$',

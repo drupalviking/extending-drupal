@@ -69,7 +69,7 @@ tools/screenshots.py 03              # Chapter 3's screenshots (needs Playwright
 |---|---|
 | **Part 1: The course** |  |
 | Preface | Proposed. |
-| 1. Developing for Drupal | Proposed. |
+| 1. Developing for Drupal | Draft. The author reviews the whole book when it's written. |
 | 2. PHP for Programmers from C#, Java and Python | Proposed. |
 | 3. Your First Module | Proposed. |
 | 4. Forms | Proposed. |
@@ -106,7 +106,7 @@ tools/screenshots.py 03              # Chapter 3's screenshots (needs Playwright
 | 29. The Gear Library at Lens & Trail | Proposed. |
 | **Appendices** |  |
 | A. Build Your Own Project | Proposed. |
-| B. Answers to the Exercises | Proposed. |
+| B. Answers to the Exercises | Chapter 1's answers written. |
 | C. Where Drupal 11 Differs | Proposed. |
 
 ## Check before publication
@@ -114,3 +114,5 @@ tools/screenshots.py 03              # Chapter 3's screenshots (needs Playwright
 - `code/start/composer.json` has a temporary line, `"masterminds/html5": "2.15.1 as 2.12.1"`, for a library with security advisories that Drupal 12.0.1 holds back. Remove it when Drupal's next release is out.
 - `chi-teck/drupal-code-generator` is required as `^4@dev`, because Drush 15 needs it on Drupal 12 and it has no stable release that supports Symfony 8. Remove the line when it has.
 - Drupal 12's Composer download has no `core/tests`, which every test of a module needs. `preferred-install` gets `drupal/core` from its repository instead. Check whether drupal.org recommends another way, and test what it means for readers on a slow connection.
+- Chapter 1 installs `chi-teck/drupal-code-generator:^4@dev` and `drupal/devel:^5.6@RC`. Use the normal versions when there are stable ones for Drupal 12.
+- Chapter 1's Windows section and its PhpStorm and VS Code steps haven't been followed in those programs for this edition. Xdebug itself was tested.

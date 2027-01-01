@@ -10,8 +10,8 @@ Read this first when picking the work up in a new session.
 
 ### Resume here (2027-01-01)
 
-- The repository is set up, on `documentation/outline`: the tools, the `write-chapter` skill, `CLAUDE.md`, `code/start/`, and the test site `../gear-library`. `OUTLINE.md` has the plan. No chapter is written.
-- Next: the author reviews the branch. Then ask about the scope of Chapter 1.
+- The repository is set up, on `documentation/outline`: the tools, the `write-chapter` skill, `CLAUDE.md`, `code/start/`, and the test site `../gear-library`. `OUTLINE.md` has the plan.
+- Chapter 1 is drafted on `feature/chapter-01`, with its answers in Appendix B. Next: the scope questions for Chapter 2.
 - The practice service has to be ready for Chapter 10, not before.
 
 ## How we work
@@ -19,7 +19,7 @@ Read this first when picking the work up in a new session.
 Same as the other books.
 
 - **The author** (Hilmar Kári Hallbjörnsson) decides what goes in, reviews every chapter, and pushes and merges. Claude drafts, builds, tests and commits.
-- **One chapter at a time.** Claude asks about scope before drafting, and the author reviews the draft before the next chapter starts.
+- **One chapter at a time, without a review in between.** Claude asks about scope, drafts, tests and commits, and goes straight on to the questions for the next chapter. The author reads the whole book on paper when every chapter is written. (2027-01-01, the author)
 - **Branches**: only after the author says yes in the conversation. Claude never commits to `main`, pushes, opens pull requests or merges.
 - **No Claude attribution lines in commits.**
 - Markdown with one line per paragraph, US spelling, and the book's voice is "we", never "I".
@@ -45,6 +45,26 @@ Same as the other books.
 - [x] No limit on chapters or pages (600 to 1,000 pages is fine): longer explanations and better screenshots, rather than vague text and an arrogant tone. (2027-01-01, the author)
 - [x] Answers to the exercises go in an appendix, because the book can be used outside a classroom. (2027-01-01, the author)
 
+### Chapter 1 (2027-01-01)
+
+Answered by the author:
+
+- [x] The full settings files and Git setup, one file at a time, with a first commit: the same setup as Book 4 teaches.
+- [x] Full editor instructions for PhpStorm and VS Code, with Xdebug in both.
+- [x] phpMyAdmin and Devel stay. Environment Indicator leaves the chapter (see the backlog).
+- [x] Code checks from the beginning: good working habits right away. PHPUnit comes with the first test.
+- [x] A section on Windows (DDEV with WSL2), because some students use it. It's written without being tested, and corrected when a reader reports a problem.
+- [x] A short, honest box on AI assistants. Its main point: if you let AI do the work, you have no clue what it's doing, and it can do strange things you don't want.
+- [x] No personal story in the chapter.
+
+Recommended by Claude, and not commented on by the author:
+
+- No module yet: the reader ends with a working site, editor and debugger.
+- A short "what is a module", then the site, and then the architecture.
+- The architecture follows one request through Drupal. Other subsystems get a short table that points to later chapters.
+- Half a page of history: what changed with Drupal 8, and why old tutorials mislead.
+- One page on site building for readers new to Drupal, pointing to Book 1.
+
 ## Differences between the books
 
 Found on 2027-01-01, comparing the manuscripts and the writing skills. The voice, the chapter structure, the boxes, `admin` / `12345`, DDEV and the 2037 dates are the same. These aren't:
@@ -54,6 +74,9 @@ Found on 2027-01-01, comparing the manuscripts and the writing skills. The voice
 | Command line | `ddev drush`, Drush 14.x-dev. Book 1 has a box on `dr`, and waited for a stable Drush 15 | `ddev dr`, Drush 15 | `ddev dr`, Drush 15 | Move Books 1 and 2 to `dr`: Drush 15.0.1 is stable. Some commands they use have no `dr` version yet, so check those first |
 | Settings | DDEV's `settings.php`, with the sync folder changed in Book 1's Chapter 21 | `settings.php` and `settings.local.php` in git, with an environment switch | As Book 4 | Keep Book 1 simple for beginners, with a pointer to the fuller way |
 | Git | Explained, not practiced | From Chapter 2 | As Book 4 | Fine as it is: these readers need it, Book 1's don't |
+| Modules kept out of the export | Not mentioned | Not mentioned | `config_exclude_modules` for Devel | Add it where a book installs a development module |
+| How `settings.php` loads the next file | DDEV's own | `include`, without looking | `require`, after `file_exists()` | Decided by the author, 2027-01-01: as here. Change Book 4 |
+| `user:login` | `drush user:login` | Says that `dr` doesn't have it, but it does | Not used | Correct Book 4's Chapter 2 and its skill: the author agreed, 2027-01-01 |
 | Theme for visitors | Olivero, with Composer | Default Admin until its own theme | Olivero, with Composer | Decided 2027-01-01 |
 | Exercise answers | Only for "(advanced)" ones | Only for "(advanced)" ones | All | The author to say whether the other books should follow |
 
@@ -67,7 +90,8 @@ Found on 2027-01-01, comparing the manuscripts and the writing skills. The voice
 
 ## Backlog
 
-- [ ] **Chapter 1**: settings files in line with Book 4's, and the editor and Xdebug parts compared with Book 1's Appendix A, so the two books say the same. The author has their own material on tools and editors to build on.
+- [ ] Environment Indicator: place it in an appendix here, or in one in Book 1. Not decided.
+- [ ] The preface, written last: the same setup and acknowledgments as Book 1's, with this book's own added.
 - [ ] Check that the modules' names are free on drupal.org.
 - [ ] Test Wikidata's coverage of gear.
 - [ ] Design the practice service: see *Still open* in `OUTLINE.md`. A project and repository of its own.
@@ -75,7 +99,7 @@ Found on 2027-01-01, comparing the manuscripts and the writing skills. The voice
 - [ ] Revise the student project for the next semester, then Appendix A.
 - [ ] Place the four developer Q&A drafts from Book 1's `archive/developer-qa/`.
 - [ ] Slides for teachers, when all four books are written.
-- [ ] Settings for phpcs, PHPStan and PHPUnit in the reader's project: decide in Chapter 1. PHPStan's level 6 asks for the contents of every array, so core's own render array methods don't pass without an exception.
+- [ ] PHPUnit, with the first test: Drupal 12's download has no test classes, so the reader has to get core from its repository (`preferred-install`, as in `code/start/composer.json`). phpcs and PHPStan (level 5) are set up in Chapter 1.
 - [ ] **When Drupal's next release is out** (the author expects it in the first week of January 2027): remove the line `"masterminds/html5": "2.15.1 as 2.12.1"` from `code/start/composer.json`, and run `composer update`. `core-recommended` 12.0.1, 11.5.1 and 11.4.15 hold that library at 2.12, which Composer blocks since the advisories of 2026-12-28. Tested 2027-01-01: a new project from `recommended-project:^12` still installs, and so do Drush and Olivero on it, because the template has its own lock file. A full `composer update` fails. The line gives the fixed version, and leaves the security check on. It's for this site only: one of core's own tests then fails, because the newer library writes an empty `srcset` as `srcset=""`, which means the same in HTML.
 - [ ] **Move Books 1 and 2 from `drush` to `dr`**, after the author's review of the printed books (printed Monday 2027-01-04, review expected within two weeks). Check first which of their commands have no `dr` version. (2027-01-01, the author)
 - [ ] Should Books 1, 2 and 4 answer every exercise, as this one does? The author is thinking about it. (2027-01-01)
@@ -86,3 +110,4 @@ Found on 2027-01-01, comparing the manuscripts and the writing skills. The voice
 
 - Settled the scope with the author, and drafted `OUTLINE.md` and this log.
 - Set up the repository and the test site from Book 4's, and compared how the books do things.
+- Drafted Chapter 1, after running its commands on a new Drupal 12 site. Found on the way: Drupal 12's installer doesn't ask for a profile, and it runs controllers in a fiber, so a debugger's call stack starts there.

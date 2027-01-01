@@ -61,7 +61,7 @@ The series' voice:
 
 - The test site is a DDEV project outside this repository, `../gear-library`: Drupal 12, PHP 8.5, `admin` / `12345`. `tools/setup.sh` builds it from `code/start/`. `tools/use-step.sh NN MM` restores the snapshot `start`, copies the step, installs its modules and runs its `content.php`; `--keep-data` only changes the code and runs the updates, as on a live site.
 - **Git, configuration and settings as in Book 4**: `settings.php` and `settings.local.php` in git without secrets, an environment switch, `config/sync/` outside the web root, the same `.gitignore`.
-- **Drush 15 and `dr`**: `ddev dr`, never `drush`. There's no `site:install`, `user:login` or `cex`; `updatedb` takes `--no-interaction`, not `-y`.
+- **Drush 15 and `dr`**: `ddev dr`, never `drush`. There's no `site:install` or `cex`. `user:login` is there, but prints `http://localhost` as the address, so the book logs in with the password; `updatedb` takes `--no-interaction`, not `-y`.
 - One complete, working step per section: `code/chapterNN/steps/NN-name/web/modules/custom/<module>/`. Start a chapter from the previous chapter's last step. Variants and broken-on-purpose stages go in `code/chapterNN/snippets/`.
 - **Never type code into the manuscript.** Use the directives (see `tools/build.py`): `<!-- include: path [key=x] [function=y] [lines=a-b] [as=label] -->`, `<!-- diff: old new -->`. A changed file: show the diff, then the complete file in `<details><summary>The complete file</summary>`. Build a long class in stages. Short one-liners may be inline.
 - Style: `declare(strict_types=1)`, typed signatures, constructor promotion, hook classes, attributes, autowiring, doc comments, `core_version_requirement: ^11.4 || ^12` (ask the author before changing it).
@@ -94,4 +94,4 @@ The series' voice:
 - `python3 tools/build.py && python3 tools/build.py --check`.
 - Update the README status row and "Check before publication", and `PROJECT-LOG.md`.
 - Commit on the current branch (never `main`); ask before creating any branch. No Claude attribution lines in commits.
-- Report to the author: what's new, what was tested and what wasn't, every assumption, and the questions for their review.
+- Report to the author: what's new, what was tested and what wasn't, every assumption, and the scope questions for the next chapter. There's no review between chapters, so check your own work the harder: nobody else reads it until the book is finished.

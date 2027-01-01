@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<ruleset name="gear_library">
+  <description>Drupal's coding standards, for the gear library's own modules.</description>
+  <file>web/modules/custom</file>
+  <arg name="extensions" value="php,module,inc,install,theme,yml"/>
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+</ruleset>

@@ -37,13 +37,17 @@ $settings['entity_update_batch_size'] = 50;
 $settings['entity_update_backup'] = TRUE;
 $settings['state_cache'] = TRUE;
 
-if (file_exists($app_root . '/' . $site_path . '/settings.ddev.php') && getenv('IS_DDEV_PROJECT') == 'true') {
-  include $app_root . '/' . $site_path . '/settings.ddev.php';
-  include $app_root . '/' . $site_path . '/settings.local.php';
+if (getenv('IS_DDEV_PROJECT') == 'true') {
+  $environment_files = ['settings.ddev.php', 'settings.local.php'];
 }
 elseif (getenv('STAGING_SERVER') == 'true') {
-  include $app_root . '/' . $site_path . '/settings.staging.php';
+  $environment_files = ['settings.staging.php'];
 }
 else {
-  include $app_root . '/' . $site_path . '/settings.production.php';
+  $environment_files = ['settings.production.php'];
+}
+foreach ($environment_files as $environment_file) {
+  if (file_exists($app_root . '/' . $site_path . '/' . $environment_file)) {
+    require $app_root . '/' . $site_path . '/' . $environment_file;
+  }
 }
