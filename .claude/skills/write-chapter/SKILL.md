@@ -39,6 +39,7 @@ The series' voice:
 - Explain *why*, not only how. Every new term is explained the first time it appears, in plain words, before the technical name.
 - **Introduce every new tool, module or service properly**: a paragraph or two before using it: what it is, where it lives, what it does for us, and why we picked it.
 - Point to other chapters, and to the other books, in full friendly sentences, never a bare "Chapter 7."
+- **Lists are lists.** Several answers, steps or points never go in one paragraph as "(1) ... (2) ...". Write them as a list, and answers to numbered questions as a numbered list with the same numbers (the author, 2027-01-01).
 - Never talk down. Tone check before finishing:
   `grep -niE "\b(simply|obviously|easy|easily|of course|clearly|trivial|basically|just)\b" manuscript/NN-*.md`
 - US spelling. One line per paragraph.

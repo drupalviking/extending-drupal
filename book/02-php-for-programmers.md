@@ -16,7 +16,13 @@ If you've written PHP before, try these. What do they print, or what happens?
 4. What does `public function __construct(protected readonly ClockInterface $clock) {}` do, apart from taking an argument?
 5. What is `#[Hook('form_alter')]` above a method?
 
-The answers: (1) `1`, because `$b` is a copy. (2) `yes`, and then `no`. (3) `self` is the class where the line is written, and `static` is the class that the object really belongs to. (4) It makes a property called `$clock`, and fills it in. (5) An attribute: information about the method, that other code can read.
+The answers:
+
+1. It prints `1`, because `$b` is a copy. Adding to it doesn't change `$a`.
+2. It prints `yes` with `==`, and `no` with `===`.
+3. `self` is the class where the line is written, and `static` is the class that the object really belongs to.
+4. It makes a property called `$clock`, and fills it in.
+5. It's an attribute: information about the method, that other code can read.
 
 If you knew them all, skip to Chapter 3, but read [Code that somebody else wrote](#code-that-somebody-else-wrote) on the way. If you missed a few, read the parts you need. And if that was all Greek to you, good, you're in the right place.
 
