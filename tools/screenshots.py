@@ -128,9 +128,52 @@ def walk_01(browser, url, tag):
     context.close()
 
 
+def walk_03(browser, url, tag):
+    """Chapter 3: the module as it grows, one step after another."""
+    context = browser.new_context(ignore_https_errors=True, device_scale_factor=2,
+                                  viewport={"width": 1280, "height": 700})
+    page = context.new_page()
+    visitor = browser.new_context(ignore_https_errors=True, device_scale_factor=2,
+                                  viewport={"width": 1280, "height": 500})
+    vpage = visitor.new_page()
+
+    def read(step):
+        vpage.goto(url + "/borrow-today")
+        text = " ".join(vpage.locator("main").inner_text().split())
+        print(f"step {step}, a visitor sees: {text[:110]}")
+
+    use_step("03", "01")
+    log_in(page, url)
+    page.goto(url + "/admin/modules")
+    page.fill("input.table-filter-text", "loan")
+    page.wait_for_timeout(600)
+    page.evaluate("document.activeElement.blur(); window.scrollTo(0, 0)")
+    shot(page, "03-extend")
+    use_step("03", "02")
+    read("02")
+    shot(vpage, "03-open")
+    use_step("03", "03")
+    read("03")
+    use_step("03", "04")
+    read("04")
+    use_step("03", "05")
+    read("05")
+    use_step("03", "07")
+    read("07")
+    shot(vpage, "03-borrow-today")
+    log_in(page, url)
+    page.goto(url + "/admin/people/permissions/module/loan_desk")
+    shot(page, "03-permissions", height=620)
+    page.goto(url + "/admin/help/loan_desk")
+    shot(page, "03-help", height=560)
+    visitor.close()
+    context.close()
+
+
 # Chapters whose shots need clicks in one session.
 WALKS = {
     "01": walk_01,
+    "03": walk_03,
 }
 
 

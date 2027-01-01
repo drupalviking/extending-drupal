@@ -1,0 +1,5 @@
+name: Loan Desk
+type: module
+description: 'Lends out equipment, and knows when it has to be back.'
+package: Gear Library
+core_version_requirement: ^11.4 || ^12

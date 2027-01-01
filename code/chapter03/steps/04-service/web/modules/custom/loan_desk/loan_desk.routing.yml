@@ -1,0 +1,9 @@
+loan_desk.borrow_today:
+  path: '/borrow-today'
+  defaults:
+    _controller: '\Drupal\loan_desk\Controller\BorrowTodayController::page'
+    _title: 'Borrow something today'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE

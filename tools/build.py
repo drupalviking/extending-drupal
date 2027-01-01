@@ -116,6 +116,8 @@ def display_path(path: Path) -> str:
         return "/".join(parts[4:])
     if len(parts) > 3 and parts[0] == "code" and parts[2] == "snippets":
         return "/".join(parts[3:])
+    if len(parts) > 4 and parts[0] == "code" and parts[2:4] == ("answers", "web"):
+        return "/".join(parts[3:])
     if len(parts) > 3 and parts[0] == "code" and parts[2] == "scripts":
         return "/".join(parts[2:])
     return "/".join(parts)

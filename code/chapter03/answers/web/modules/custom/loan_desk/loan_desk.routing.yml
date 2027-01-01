@@ -1,0 +1,11 @@
+loan_desk.borrow_today:
+  path: '/borrow-today/{days}'
+  defaults:
+    _controller: '\Drupal\loan_desk\Controller\BorrowTodayController::page'
+    _title: 'Borrow something today'
+    days: 7
+  requirements:
+    _permission: 'view return dates'
+    days: '[1-9][0-9]?'
+  options:
+    no_cache: TRUE

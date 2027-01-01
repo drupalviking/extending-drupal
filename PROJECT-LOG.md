@@ -11,7 +11,7 @@ Read this first when picking the work up in a new session.
 ### Resume here (2027-01-01)
 
 - The repository is set up, on `documentation/outline`: the tools, the `write-chapter` skill, `CLAUDE.md`, `code/start/`, and the test site `../gear-library`. `OUTLINE.md` has the plan.
-- Chapters 1 and 2 are drafted, each on its own branch, with their answers in Appendix B. `feature/chapter-02` starts from `feature/chapter-01`. Next: the scope questions for Chapter 3.
+- Chapters 1 and 2 are merged, and Chapter 3 is drafted on `feature/chapter-03`. Next: the scope questions for Chapter 4.
 - The practice service has to be ready for Chapter 10, not before.
 
 ## How we work
@@ -72,6 +72,16 @@ Recommended by Claude, and not commented on by the author:
 - [x] A section on working with code that somebody else wrote. The students have mostly built everything from the ground up, and get stuck when they have to read other people's code. (The author)
 - The rest follows Claude's recommendations: small scripts without Drupal, the gear library in every example, one table for all four languages, much space for arrays, strict types in every file, a short guide to older PHP, and PHP's own error messages.
 - The examples end with a return desk and a clock that are put together by hand. Chapter 3 moves them into Drupal.
+
+### Chapter 3 (2027-01-02)
+
+- [x] Everything by hand. The code generator gets one short paragraph: using it defeats the purpose of the book. (The author)
+- [x] Closed on Saturdays and Sundays, at Easter, and on December 24, 25 and 31 and January 1. (The author) "Easter" is taken as Good Friday to Easter Monday.
+- [x] The calculation starts in the controller and moves to a service. Autowiring from the start, and `create()` shown once. `hook_help` as the first hook. A first unit test. (The author agreed)
+- The module is called `loan_desk`, and the page has its own permission, "View return dates".
+- The holidays are a service of their own, `ClosedDaysInterface`, so that Chapter 4 can read them from settings, and another module can replace them.
+- Writing to the log moved to Chapter 4, where there's something worth logging.
+- Drush 15 has no `generate` command. The generator is `vendor/bin/dcg`.
 
 ## Differences between the books
 
