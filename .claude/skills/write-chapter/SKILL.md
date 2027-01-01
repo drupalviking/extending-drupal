@@ -96,4 +96,5 @@ The series' voice:
 - `python3 tools/build.py && python3 tools/build.py --check`.
 - Update the README status row and "Check before publication", and `PROJECT-LOG.md`.
 - Commit on the current branch (never `main`); ask before creating any branch. No Claude attribution lines in commits.
+- Always give the author the pull request's title and description, ready to paste, in the same message that says the chapter is done: what the reader learns, what else changed, what was tested and what wasn't (the author, 2027-01-02).
 - Report to the author: what's new, what was tested and what wasn't, every assumption, and the scope questions for the next chapter. There's no review between chapters, so check your own work the harder: nobody else reads it until the book is finished.
