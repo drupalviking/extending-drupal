@@ -186,15 +186,19 @@ $settings['entity_update_batch_size'] = 50;
 $settings['entity_update_backup'] = TRUE;
 $settings['state_cache'] = TRUE;
 
-if (file_exists($app_root . '/' . $site_path . '/settings.ddev.php') && getenv('IS_DDEV_PROJECT') == 'true') {
-  include $app_root . '/' . $site_path . '/settings.ddev.php';
-  include $app_root . '/' . $site_path . '/settings.local.php';
+if (getenv('IS_DDEV_PROJECT') == 'true') {
+  $environment_files = ['settings.ddev.php', 'settings.local.php'];
 }
 elseif (getenv('STAGING_SERVER') == 'true') {
-  include $app_root . '/' . $site_path . '/settings.staging.php';
+  $environment_files = ['settings.staging.php'];
 }
 else {
-  include $app_root . '/' . $site_path . '/settings.production.php';
+  $environment_files = ['settings.production.php'];
+}
+foreach ($environment_files as $environment_file) {
+  if (file_exists($app_root . '/' . $site_path . '/' . $environment_file)) {
+    require $app_root . '/' . $site_path . '/' . $environment_file;
+  }
 }
 ```
 
@@ -203,6 +207,7 @@ Let's go through the parts that matter to us:
 - **`config_sync_directory`** is where Drupal puts the site's **configuration** when we export it: everything that has been set up in the browser, as text files. We come back to it in a moment, because it's one of the best things about Drupal. `$app_root` is the path of the `web` folder, so `/../config/sync` is a folder *next to* `web`, where nobody can reach it from the internet.
 - **`file_private_path`** is for uploaded files that not everybody may see. It's outside `web` for the same reason.
 - **The end of the file** works out where it's running. DDEV sets a variable called `IS_DDEV_PROJECT`, so on your computer Drupal loads DDEV's settings and then ours. Ours come last, so they win. A staging server sets `STAGING_SERVER`. Anything else is the live site. We want it that way round: if something is missing, the site should behave like the live one, and not show its errors to the whole world.
+- **`file_exists()`** comes before every `require`. `require` loads a PHP file, and stops everything if the file isn't there. So we look first: a file that's missing is skipped, and nothing breaks. If a site ever shows you Drupal's installer when it's installed already, check this first. The file with the database's address is probably missing.
 
 Then make a new file next to it, `web/sites/default/settings.local.php`:
 

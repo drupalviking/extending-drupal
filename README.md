@@ -69,7 +69,7 @@ tools/screenshots.py 03              # Chapter 3's screenshots (needs Playwright
 |---|---|
 | **Part 1: The course** |  |
 | Preface | Proposed. |
-| 1. Developing for Drupal | Draft, waiting for the author's review. |
+| 1. Developing for Drupal | Draft. The author reviews the whole book when it's written. |
 | 2. PHP for Programmers from C#, Java and Python | Proposed. |
 | 3. Your First Module | Proposed. |
 | 4. Forms | Proposed. |

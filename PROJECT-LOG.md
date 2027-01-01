@@ -11,7 +11,7 @@ Read this first when picking the work up in a new session.
 ### Resume here (2027-01-01)
 
 - The repository is set up, on `documentation/outline`: the tools, the `write-chapter` skill, `CLAUDE.md`, `code/start/`, and the test site `../gear-library`. `OUTLINE.md` has the plan.
-- Chapter 1 is drafted on `feature/chapter-01`, with its answers in Appendix B. Next: the author's review, and then the scope questions for Chapter 2.
+- Chapter 1 is drafted on `feature/chapter-01`, with its answers in Appendix B. Next: the scope questions for Chapter 2.
 - The practice service has to be ready for Chapter 10, not before.
 
 ## How we work
@@ -19,7 +19,7 @@ Read this first when picking the work up in a new session.
 Same as the other books.
 
 - **The author** (Hilmar Kári Hallbjörnsson) decides what goes in, reviews every chapter, and pushes and merges. Claude drafts, builds, tests and commits.
-- **One chapter at a time.** Claude asks about scope before drafting, and the author reviews the draft before the next chapter starts.
+- **One chapter at a time, without a review in between.** Claude asks about scope, drafts, tests and commits, and goes straight on to the questions for the next chapter. The author reads the whole book on paper when every chapter is written. (2027-01-01, the author)
 - **Branches**: only after the author says yes in the conversation. Claude never commits to `main`, pushes, opens pull requests or merges.
 - **No Claude attribution lines in commits.**
 - Markdown with one line per paragraph, US spelling, and the book's voice is "we", never "I".
@@ -75,8 +75,8 @@ Found on 2027-01-01, comparing the manuscripts and the writing skills. The voice
 | Settings | DDEV's `settings.php`, with the sync folder changed in Book 1's Chapter 21 | `settings.php` and `settings.local.php` in git, with an environment switch | As Book 4 | Keep Book 1 simple for beginners, with a pointer to the fuller way |
 | Git | Explained, not practiced | From Chapter 2 | As Book 4 | Fine as it is: these readers need it, Book 1's don't |
 | Modules kept out of the export | Not mentioned | Not mentioned | `config_exclude_modules` for Devel | Add it where a book installs a development module |
-| How `settings.php` loads the next file | DDEV's own | `include` | `include`, as Book 4 | The author to decide: `require` in both stops the site when the file is missing, and `include` carries on without a database |
-| `user:login` | `drush user:login` | Says that `dr` doesn't have it, but it does | Not used | Correct Book 4's Chapter 2, and its skill |
+| How `settings.php` loads the next file | DDEV's own | `include`, without looking | `require`, after `file_exists()` | Decided by the author, 2027-01-01: as here. Change Book 4 |
+| `user:login` | `drush user:login` | Says that `dr` doesn't have it, but it does | Not used | Correct Book 4's Chapter 2 and its skill: the author agreed, 2027-01-01 |
 | Theme for visitors | Olivero, with Composer | Default Admin until its own theme | Olivero, with Composer | Decided 2027-01-01 |
 | Exercise answers | Only for "(advanced)" ones | Only for "(advanced)" ones | All | The author to say whether the other books should follow |
 
