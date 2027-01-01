@@ -35,7 +35,7 @@ Each module stands alone: its own `composer.json`, README and tests, neutral nam
 |---|---|---|---|
 | 0 | Preface | Who the book is for, the series, how to use it in a course, how it was made. | 1,500 |
 | 1 | Developing for Drupal | What a module is and when to write one, Drupal's architecture, from request to response, the tools (DDEV, Composer, `dr`, Xdebug), editor setup for PhpStorm and VS Code, settings files. | 9,000 |
-| 2 | PHP for Programmers from C#, Java and Python | Variables, arrays, types, classes, closures, namespaces and autoloading, attributes, and that every request starts from nothing. Java gets its own column. | 5,000 |
+| 2 | PHP for Programmers from C#, Java and Python | Variables, arrays, types, classes, closures, namespaces and autoloading, attributes, and that every request starts from nothing. Classes get the most space. Ends with finding your way in code that somebody else wrote. | 6,500 |
 | 3 | Your First Module | The info file, a hook, a route and controller, a service and why we inject it, interfaces, logging, safe output, a first unit test. Example: a page that says when something borrowed today must be back. | 9,000 |
 | 4 | Forms | A settings form, validation and submit, options as radios and tables, **forms in several steps** (`$form_state`, rebuilding), altering another module's form. Example: loan settings, and a request to borrow in two steps. | 9,000 |
 | 5 | Blocks and Theming | A block with settings, render arrays, templates, preprocessing, libraries, components, and the cache metadata every block needs. | 8,000 |

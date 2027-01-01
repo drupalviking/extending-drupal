@@ -72,3 +72,126 @@ Leave out the files in `tests` folders, and there are four:
 - **`MaintenanceModeSubscriber`**, in core itself, writes in the log that somebody has put the site into maintenance mode, or taken it out.
 
 What they have in common is that the visitor doesn't need the result to read the page. When you write something that takes time, ask yourself the same question: does anybody have to wait for this?
+
+## Chapter 2: PHP for Programmers from C#, Java and Python
+
+**1. The stove.** It goes in `php-practice/src/Stove.php`:
+
+`php-practice/src/Stove.php` ([source](../code/chapter02/answers/src/Stove.php))
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace GearLibrary\Practice;
+
+/**
+ * A camping stove.
+ */
+class Stove extends GearBase {
+
+  protected const DEFAULT_DAYS = 5;
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function kind(): string {
+    return 'stove';
+  }
+
+}
+```
+
+Only two things are its own: the number of days, and what kind of gear it is. The rest comes from `GearBase`. It works because `loanDays()` says `static::DEFAULT_DAYS`, and so finds the stove's own number.
+
+To print it with the others, add `new Stove('Gas stove')` to the array in `05-classes.php`, and a `use` line for it at the top.
+
+**2. What isn't broken.** This is one way to do it:
+
+`php-practice/answers.php`, `available_labels()` ([source](../code/chapter02/answers/answers.php))
+
+```php
+/**
+ * Gets the labels of everything that can be lent out, in order.
+ *
+ * @param \GearLibrary\Practice\GearBase[] $gear
+ *   The gear.
+ *
+ * @return string[]
+ *   The labels.
+ */
+function available_labels(array $gear): array {
+  $available = array_filter($gear, fn (GearBase $item) => $item->isAvailable());
+  $labels = array_map(fn (GearBase $item) => $item->label(), $available);
+  sort($labels);
+  return $labels;
+}
+```
+
+There are three steps, and each has a function of its own: keep what's available, turn each item into its label, and sort. You may have written a `foreach` loop with an `if` in it, and that's just as good. Some people find it easier to read.
+
+Notice that the types say `GearBase`, and not `BorrowableInterface`. `isAvailable()` isn't in the interface, so an object that only keeps that promise may not have it. If you thought "then maybe it *should* be in the interface", you're thinking like somebody who designs classes.
+
+**3. The loan.**
+
+`php-practice/src/Loan.php` ([source](../code/chapter02/answers/src/Loan.php))
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace GearLibrary\Practice;
+
+/**
+ * One item, borrowed on one day.
+ */
+class Loan {
+
+  public function __construct(
+    public readonly BorrowableInterface $item,
+    public readonly \DateTimeImmutable $borrowed,
+  ) {}
+
+  /**
+   * Gets the day that the item is due back.
+   */
+  public function due(): \DateTimeImmutable {
+    return $this->borrowed->modify('+' . $this->item->loanDays() . ' days');
+  }
+
+  /**
+   * Says whether the item should have been back already.
+   */
+  public function isOverdue(ClockInterface $clock): bool {
+    return $clock->today() > $this->due();
+  }
+
+}
+```
+
+A stove that's borrowed on February 2, 2037 is due on February 7. On that day it isn't late yet, and the day after it is:
+
+```php
+$loan = new Loan(new Stove('Gas stove'), new DateTimeImmutable('2037-02-02'));
+var_dump($loan->isOverdue(new FixedClock('2037-02-07')));
+var_dump($loan->isOverdue(new FixedClock('2037-02-08')));
+```
+
+```text
+bool(false)
+bool(true)
+```
+
+Did you check both days? Most mistakes with dates are off by one, and they hide right at the edge. Without a clock that we can choose, we'd have to wait until 2037 to find out.
+
+The clock comes in through the method here, and not through the constructor. A loan is a piece of *data*: what was borrowed, and when. It doesn't need a clock to be a loan, only to answer this one question. `ReturnDesk` is a *service*, which does a job, and it needs its clock every time. You'll meet the same difference in Drupal.
+
+**4. The scheduled tasks.** The class is `AutomatedCron`, in `web/core/modules/automated_cron/src/EventSubscriber/AutomatedCron.php`, and the method is `onTerminate()`. It checks three things:
+
+1. Is this a visit to the site, or somebody running a command in the terminal? For a command, it stops right away.
+2. Is the interval more than zero? Zero means that it has been turned off.
+3. Has enough time passed since the last time? It adds the interval to the time of the last run, and compares the result with the time of this request.
+
+The interval comes from configuration, `automated_cron.settings`. A new site gets it from the module's file `config/install/automated_cron.settings.yml`, where it says `interval: 10800`. That's in seconds, so it's three hours. You may also have found it with `ddev dr config:get automated_cron.settings`, or in your own `config/sync` folder. They're all good answers, and the last two tell you what *your* site uses, which isn't always what it started with.

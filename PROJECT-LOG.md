@@ -11,7 +11,7 @@ Read this first when picking the work up in a new session.
 ### Resume here (2027-01-01)
 
 - The repository is set up, on `documentation/outline`: the tools, the `write-chapter` skill, `CLAUDE.md`, `code/start/`, and the test site `../gear-library`. `OUTLINE.md` has the plan.
-- Chapter 1 is drafted on `feature/chapter-01`, with its answers in Appendix B. Next: the scope questions for Chapter 2.
+- Chapters 1 and 2 are drafted, each on its own branch, with their answers in Appendix B. `feature/chapter-02` starts from `feature/chapter-01`. Next: the scope questions for Chapter 3.
 - The practice service has to be ready for Chapter 10, not before.
 
 ## How we work
@@ -20,7 +20,7 @@ Same as the other books.
 
 - **The author** (Hilmar Kári Hallbjörnsson) decides what goes in, reviews every chapter, and pushes and merges. Claude drafts, builds, tests and commits.
 - **One chapter at a time, without a review in between.** Claude asks about scope, drafts, tests and commits, and goes straight on to the questions for the next chapter. The author reads the whole book on paper when every chapter is written. (2027-01-01, the author)
-- **Branches**: only after the author says yes in the conversation. Claude never commits to `main`, pushes, opens pull requests or merges.
+- **Branches**: one for each chapter, in all the books (2027-01-01, the author). Any other branch only after the author says yes in the conversation. Claude never commits to `main`, pushes, opens pull requests or merges.
 - **No Claude attribution lines in commits.**
 - Markdown with one line per paragraph, US spelling, and the book's voice is "we", never "I".
 - Code is never typed into the manuscript: it's included from tested files.
@@ -64,6 +64,14 @@ Recommended by Claude, and not commented on by the author:
 - The architecture follows one request through Drupal. Other subsystems get a short table that points to later chapters.
 - Half a page of history: what changed with Drupal 8, and why old tutorials mislead.
 - One page on site building for readers new to Drupal, pointing to Book 1.
+
+### Chapter 2 (2027-01-01)
+
+- [x] Deep on classes, because all of Drupal is made of them. (The author)
+- [x] A short self-test at the start, so PHP programmers can skip the chapter. (The author)
+- [x] A section on working with code that somebody else wrote. The students have mostly built everything from the ground up, and get stuck when they have to read other people's code. (The author)
+- The rest follows Claude's recommendations: small scripts without Drupal, the gear library in every example, one table for all four languages, much space for arrays, strict types in every file, a short guide to older PHP, and PHP's own error messages.
+- The examples end with a return desk and a clock that are put together by hand. Chapter 3 moves them into Drupal.
 
 ## Differences between the books
 

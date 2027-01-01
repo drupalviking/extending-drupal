@@ -39,12 +39,14 @@ The series' voice:
 - Explain *why*, not only how. Every new term is explained the first time it appears, in plain words, before the technical name.
 - **Introduce every new tool, module or service properly**: a paragraph or two before using it: what it is, where it lives, what it does for us, and why we picked it.
 - Point to other chapters, and to the other books, in full friendly sentences, never a bare "Chapter 7."
+- **Lists are lists.** Several answers, steps or points never go in one paragraph as "(1) ... (2) ...". Write them as a list, and answers to numbered questions as a numbered list with the same numbers (the author, 2027-01-01).
 - Never talk down. Tone check before finishing:
   `grep -niE "\b(simply|obviously|easy|easily|of course|clearly|trivial|basically|just)\b" manuscript/NN-*.md`
 - US spelling. One line per paragraph.
 
 ### These readers
 
+- They've mostly built things from the ground up, and have little practice in reading code that somebody else wrote. When a chapter uses a part of Drupal, show where it is and how to find it, not only what to type.
 - They know classes, interfaces and types, from C#, Java or Python. Don't explain what a class is; do explain what PHP and Drupal do differently, in a `> **Coming from C#, Java or Python?**` box where it would mislead or help. A comparison, never a contest. Check claims against those languages' documentation.
 - Explain a PHP feature where the code first uses it, with the version that brought it.
 - Instructions for an editor are for both PhpStorm and VS Code.
