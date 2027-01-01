@@ -101,7 +101,7 @@ composer_changed=0
 if ! cmp -s "$composer_from/composer.lock" "$SITE_DIR/composer.lock" || ! cmp -s "$composer_from/composer.json" "$SITE_DIR/composer.json"; then
   composer_changed=1
 fi
-for file in composer.json composer.lock .gitignore web/sites/default/settings.php web/sites/default/settings.local.php; do
+for file in composer.json composer.lock .gitignore phpcs.xml.dist phpstan.neon web/sites/default/settings.php web/sites/default/settings.local.php; do
   from=$(latest_with "$file")
   chmod u+w "$(dirname "$SITE_DIR/$file")" "$SITE_DIR/$file" 2>/dev/null || true
   copy "$from/$file" "$SITE_DIR/$file"

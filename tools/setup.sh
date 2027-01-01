@@ -48,7 +48,7 @@ fi
 
 echo "== $PROJECT in $DIR"
 mkdir -p "$DIR/web/sites/default" "$DIR/config" "$DIR/book-tools"
-cp code/start/composer.json code/start/composer.lock code/start/.gitignore "$DIR/"
+cp code/start/composer.json code/start/composer.lock code/start/.gitignore code/start/phpcs.xml.dist code/start/phpstan.neon "$DIR/"
 cp code/start/web/sites/default/settings.php code/start/web/sites/default/settings.local.php "$DIR/web/sites/default/"
 cp -R code/start/config/sync "$DIR/config/sync"
 cp tools/install.php "$DIR/book-tools/"
