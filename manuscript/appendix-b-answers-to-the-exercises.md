@@ -119,3 +119,43 @@ The clock comes in through the method here, and not through the constructor. A l
 3. Has enough time passed since the last time? It adds the interval to the time of the last run, and compares the result with the time of this request.
 
 The interval comes from configuration, `automated_cron.settings`. A new site gets it from the module's file `config/install/automated_cron.settings.yml`, where it says `interval: 10800`. That's in seconds, so it's three hours. You may also have found it with `ddev dr config:get automated_cron.settings`, or in your own `config/sync` folder. They're all good answers, and the last two tell you what *your* site uses, which isn't always what it started with.
+
+## Chapter 3: Your First Module
+
+**1. December 26.** First, a year when it's a weekday. In 2037 it's a Saturday, so the library is closed anyway, and the test would pass without any change to the code. In 2040 it's a Wednesday. One more line in the list of loans:
+
+<!-- diff: code/chapter03/steps/08-test/web/modules/custom/loan_desk/tests/src/Unit/ReturnDeskTest.php code/chapter03/answers/web/modules/custom/loan_desk/tests/src/Unit/ReturnDeskTest.php -->
+
+Run it, and it fails: it expected December 27, and got December 26. Good! Now we know that the test can tell the difference. Then the code:
+
+<!-- diff: code/chapter03/steps/08-test/web/modules/custom/loan_desk/src/ClosedDays.php code/chapter03/answers/web/modules/custom/loan_desk/src/ClosedDays.php -->
+
+If you wrote the code first and the test passed right away, you don't know whether it tests anything. That's the reason for the order.
+
+**2. Closed today.** The controller needs to know two more things: what's closed, and what time it is. Both are services, so it asks for them in the constructor. This is the controller with exercise 3 done as well, and that's where `$days` comes from:
+
+<!-- include: code/chapter03/answers/web/modules/custom/loan_desk/src/Controller/BorrowTodayController.php as=web/modules/custom/loan_desk/src/Controller/BorrowTodayController.php -->
+
+We didn't touch `ReturnDesk`, and the holidays aren't repeated anywhere. That's the reward for giving `ClosedDays` a class of its own.
+
+You may have put the question in the service instead, with a method such as `isOpenToday()`. That's a good answer too, and better if more than one page needs to know.
+
+**3. The number of days.** The controller is the one above. The rest is in the route:
+
+<!-- diff: code/chapter03/steps/08-test/web/modules/custom/loan_desk/loan_desk.routing.yml code/chapter03/answers/web/modules/custom/loan_desk/loan_desk.routing.yml -->
+
+`{days}` in the path is a **parameter**. Drupal hands it to the method's parameter with the same name. `days: 7` under `defaults` is used when it's left out. Under `requirements`, we say what it has to look like: a number from 1 to 99.
+
+Without that last line, `/borrow-today/0` would reach our service, which throws an exception, and the visitor would see an error page. `/borrow-today/abc` would fail because `abc` isn't a number. With it, Drupal says **Page not found** to both, and our code is never called. That's the right answer: there's no such page. Never trust what comes in an address, because anybody can type anything there.
+
+**4. Open in the summer.** The new module is called Loan Desk Summer, and it depends on the first one:
+
+<!-- include: code/chapter03/answers/web/modules/custom/loan_desk_summer/loan_desk_summer.info.yml as=web/modules/custom/loan_desk_summer/loan_desk_summer.info.yml -->
+
+<!-- include: code/chapter03/answers/web/modules/custom/loan_desk_summer/src/OpenInSummer.php as=web/modules/custom/loan_desk_summer/src/OpenInSummer.php -->
+
+<!-- include: code/chapter03/answers/web/modules/custom/loan_desk_summer/loan_desk_summer.services.yml as=web/modules/custom/loan_desk_summer/loan_desk_summer.services.yml -->
+
+The last line does it. It says that whoever asks for `ClosedDaysInterface` now gets *our* class. Drupal reads the modules' services files one after another, and the last one to say something about a name wins. Ours comes after Loan Desk, because modules with the same weight are read in alphabetical order, and `loan_desk_summer` comes after `loan_desk`. Loan Desk itself never notices.
+
+It only works because `ReturnDesk` asks for the *interface*. If it had asked for `ClosedDays`, or written `new ClosedDays()`, the other library would have had to copy the whole module. There's a more solid way to do this, which doesn't depend on the alphabet: **decorating** a service.

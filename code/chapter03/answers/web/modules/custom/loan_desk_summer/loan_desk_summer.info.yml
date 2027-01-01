@@ -1,0 +1,7 @@
+name: Loan Desk Summer
+type: module
+description: 'Keeps the library open every day in the summer.'
+package: Gear Library
+core_version_requirement: ^11.4 || ^12
+dependencies:
+  - loan_desk:loan_desk

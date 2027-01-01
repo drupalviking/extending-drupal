@@ -1,0 +1,7 @@
+services:
+  _defaults:
+    autowire: true
+  Drupal\loan_desk\ClosedDays: ~
+  Drupal\loan_desk\ClosedDaysInterface: '@Drupal\loan_desk\ClosedDays'
+  Drupal\loan_desk\ReturnDesk: ~
+  Drupal\loan_desk\ReturnDeskInterface: '@Drupal\loan_desk\ReturnDesk'

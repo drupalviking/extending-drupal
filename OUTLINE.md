@@ -36,7 +36,7 @@ Each module stands alone: its own `composer.json`, README and tests, neutral nam
 | 0 | Preface | Who the book is for, the series, how to use it in a course, how it was made. | 1,500 |
 | 1 | Developing for Drupal | What a module is and when to write one, Drupal's architecture, from request to response, the tools (DDEV, Composer, `dr`, Xdebug), editor setup for PhpStorm and VS Code, settings files. | 9,000 |
 | 2 | PHP for Programmers from C#, Java and Python | Variables, arrays, types, classes, closures, namespaces and autoloading, attributes, and that every request starts from nothing. Classes get the most space. Ends with finding your way in code that somebody else wrote. | 6,500 |
-| 3 | Your First Module | The info file, a hook, a route and controller, a service and why we inject it, interfaces, logging, safe output, a first unit test. Example: a page that says when something borrowed today must be back. | 9,000 |
+| 3 | Your First Module | The info file, a hook, a route and controller, a service and why we inject it, interfaces, a permission, safe output, a first unit test. Example: a page that says when something borrowed today must be back. | 9,000 |
 | 4 | Forms | A settings form, validation and submit, options as radios and tables, **forms in several steps** (`$form_state`, rebuilding), altering another module's form. Example: loan settings, and a request to borrow in two steps. | 9,000 |
 | 5 | Blocks and Theming | A block with settings, render arrays, templates, preprocessing, libraries, components, and the cache metadata every block needs. | 8,000 |
 | 6 | Configuration and Storage | Where data goes, configuration and its schema, shipping configuration with a module, State, user data, the private tempstore, what ends up in Git. | 7,000 |
@@ -135,7 +135,7 @@ Borrow something today, and bring it back by Tuesday, skipping the days the libr
 | A route and a controller | The page `/borrow-today` | 3 |
 | A service, injected, behind an interface | The calculator of the return date, with the clock injected | 3 |
 | A unit test | A fixed clock, weekends and closed days | 3 |
-| Logging | A line in the log when the settings change | 3, 4 |
+| Logging | A line in the log when the settings change | 4 |
 | A configuration form | The length of a loan, and the closed days | 4 |
 | A block with settings | "Borrow today, back by Tuesday" on any page | 5 |
 | A template, suggestions, a library, a component | The return date, with its own look when the library is closed | 5 |

@@ -195,3 +195,177 @@ The clock comes in through the method here, and not through the constructor. A l
 3. Has enough time passed since the last time? It adds the interval to the time of the last run, and compares the result with the time of this request.
 
 The interval comes from configuration, `automated_cron.settings`. A new site gets it from the module's file `config/install/automated_cron.settings.yml`, where it says `interval: 10800`. That's in seconds, so it's three hours. You may also have found it with `ddev dr config:get automated_cron.settings`, or in your own `config/sync` folder. They're all good answers, and the last two tell you what *your* site uses, which isn't always what it started with.
+
+## Chapter 3: Your First Module
+
+**1. December 26.** First, a year when it's a weekday. In 2037 it's a Saturday, so the library is closed anyway, and the test would pass without any change to the code. In 2040 it's a Wednesday. One more line in the list of loans:
+
+```diff
+--- web/modules/custom/loan_desk/tests/src/Unit/ReturnDeskTest.php (before)
++++ web/modules/custom/loan_desk/tests/src/Unit/ReturnDeskTest.php (after)
+@@ -40,6 +40,7 @@
+       'due on Good Friday' => ['2037-03-27 10:00', 7, '2037-04-07'],
+       'due on Easter Monday' => ['2037-03-30 10:00', 7, '2037-04-07'],
+       'due on Christmas Eve' => ['2037-12-17 10:00', 7, '2037-12-28'],
++      'due on December 26' => ['2040-12-19 10:00', 7, '2040-12-27'],
+       "due on New Year's Eve" => ['2037-12-28 10:00', 3, '2038-01-04'],
+       'over the end of February' => ['2037-02-25 10:00', 7, '2037-03-04'],
+       'borrowed a minute before midnight' => ['2037-02-02 23:59', 1, '2037-02-03'],
+```
+
+Run it, and it fails: it expected December 27, and got December 26. Good! Now we know that the test can tell the difference. Then the code:
+
+```diff
+--- web/modules/custom/loan_desk/src/ClosedDays.php (before)
++++ web/modules/custom/loan_desk/src/ClosedDays.php (after)
+@@ -12,7 +12,7 @@
+   /**
+    * The holidays that are on the same date every year: month and day.
+    */
+-  protected const HOLIDAYS = ['01-01', '12-24', '12-25', '12-31'];
++  protected const HOLIDAYS = ['01-01', '12-24', '12-25', '12-26', '12-31'];
+
+   /**
+    * {@inheritdoc}
+```
+
+If you wrote the code first and the test passed right away, you don't know whether it tests anything. That's the reason for the order.
+
+**2. Closed today.** The controller needs to know two more things: what's closed, and what time it is. Both are services, so it asks for them in the constructor. This is the controller with exercise 3 done as well, and that's where `$days` comes from:
+
+`web/modules/custom/loan_desk/src/Controller/BorrowTodayController.php` ([source](../code/chapter03/answers/web/modules/custom/loan_desk/src/Controller/BorrowTodayController.php))
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\loan_desk\Controller;
+
+use Drupal\Component\Datetime\TimeInterface;
+use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Datetime\DateFormatterInterface;
+use Drupal\loan_desk\ClosedDaysInterface;
+use Drupal\loan_desk\ReturnDeskInterface;
+
+/**
+ * Builds the page that says when a loan is due back.
+ */
+class BorrowTodayController extends ControllerBase {
+
+  public function __construct(
+    protected readonly ReturnDeskInterface $returnDesk,
+    protected readonly DateFormatterInterface $dateFormatter,
+    protected readonly ClosedDaysInterface $closedDays,
+    protected readonly TimeInterface $time,
+  ) {}
+
+  /**
+   * Builds the page.
+   *
+   * @param int $days
+   *   The number of days, from the address.
+   *
+   * @return array
+   *   A render array.
+   */
+  public function page(int $days): array {
+    $today = (new \DateTimeImmutable())->setTimestamp($this->time->getRequestTime());
+    if ($this->closedDays->isClosed($today)) {
+      return [
+        '#markup' => $this->t('The library is closed today.'),
+      ];
+    }
+    $due = $this->returnDesk->dueDate($days);
+    return [
+      '#markup' => $this->t('Borrow something today, and bring it back by @date.', [
+        '@date' => $this->dateFormatter->format($due->getTimestamp(), 'custom', 'l, F j'),
+      ]),
+    ];
+  }
+
+}
+```
+
+We didn't touch `ReturnDesk`, and the holidays aren't repeated anywhere. That's the reward for giving `ClosedDays` a class of its own.
+
+You may have put the question in the service instead, with a method such as `isOpenToday()`. That's a good answer too, and better if more than one page needs to know.
+
+**3. The number of days.** The controller is the one above. The rest is in the route:
+
+```diff
+--- web/modules/custom/loan_desk/loan_desk.routing.yml (before)
++++ web/modules/custom/loan_desk/loan_desk.routing.yml (after)
+@@ -1,9 +1,11 @@
+ loan_desk.borrow_today:
+-  path: '/borrow-today'
++  path: '/borrow-today/{days}'
+   defaults:
+     _controller: '\Drupal\loan_desk\Controller\BorrowTodayController::page'
+     _title: 'Borrow something today'
++    days: 7
+   requirements:
+     _permission: 'view return dates'
++    days: '[1-9][0-9]?'
+   options:
+     no_cache: TRUE
+```
+
+`{days}` in the path is a **parameter**. Drupal hands it to the method's parameter with the same name. `days: 7` under `defaults` is used when it's left out. Under `requirements`, we say what it has to look like: a number from 1 to 99.
+
+Without that last line, `/borrow-today/0` would reach our service, which throws an exception, and the visitor would see an error page. `/borrow-today/abc` would fail because `abc` isn't a number. With it, Drupal says **Page not found** to both, and our code is never called. That's the right answer: there's no such page. Never trust what comes in an address, because anybody can type anything there.
+
+**4. Open in the summer.** The new module is called Loan Desk Summer, and it depends on the first one:
+
+`web/modules/custom/loan_desk_summer/loan_desk_summer.info.yml` ([source](../code/chapter03/answers/web/modules/custom/loan_desk_summer/loan_desk_summer.info.yml))
+
+```yaml
+name: Loan Desk Summer
+type: module
+description: 'Keeps the library open every day in the summer.'
+package: Gear Library
+core_version_requirement: ^11.4 || ^12
+dependencies:
+  - loan_desk:loan_desk
+```
+
+`web/modules/custom/loan_desk_summer/src/OpenInSummer.php` ([source](../code/chapter03/answers/web/modules/custom/loan_desk_summer/src/OpenInSummer.php))
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\loan_desk_summer;
+
+use Drupal\loan_desk\ClosedDays;
+
+/**
+ * Open every day from June to August, and as usual the rest of the year.
+ */
+class OpenInSummer extends ClosedDays {
+
+  /**
+   * {@inheritdoc}
+   */
+  public function isClosed(\DateTimeImmutable $day): bool {
+    $month = (int) $day->format('n');
+    return ($month < 6 || $month > 8) && parent::isClosed($day);
+  }
+
+}
+```
+
+`web/modules/custom/loan_desk_summer/loan_desk_summer.services.yml` ([source](../code/chapter03/answers/web/modules/custom/loan_desk_summer/loan_desk_summer.services.yml))
+
+```yaml
+services:
+  _defaults:
+    autowire: true
+  Drupal\loan_desk_summer\OpenInSummer: ~
+  Drupal\loan_desk\ClosedDaysInterface: '@Drupal\loan_desk_summer\OpenInSummer'
+```
+
+The last line does it. It says that whoever asks for `ClosedDaysInterface` now gets *our* class. Drupal reads the modules' services files one after another, and the last one to say something about a name wins. Ours comes after Loan Desk, because modules with the same weight are read in alphabetical order, and `loan_desk_summer` comes after `loan_desk`. Loan Desk itself never notices.
+
+It only works because `ReturnDesk` asks for the *interface*. If it had asked for `ClosedDays`, or written `new ClosedDays()`, the other library would have had to copy the whole module. There's a more solid way to do this, which doesn't depend on the alphabet: **decorating** a service.
